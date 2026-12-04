@@ -1,184 +1,86 @@
-# 🗓️ Employee Leave Management System
+# Employee Leave Management System
 
-> A Java Swing desktop application that enables employees to submit leave requests and administrators to approve or reject them — all backed by a MySQL database.
+A Java desktop app where employees ask for time off and an administrator approves or rejects the request. Everything is stored in MySQL.
 
----
+**Live demo:** YOUR-LIVE-LINK
 
-## 📋 Table of Contents
+The demo is the real app, running on a small server and shown in your browser. A few things to know before you open it:
 
-- [About the Project](#about-the-project)
-- [Demo](#demo)
-- [Features](#features)
-- [Technologies Used](#technologies-used)
-- [Prerequisites](#prerequisites)
-- [Getting Started](#getting-started)
-- [Database Setup](#database-setup)
-- [Usage](#usage)
-- [Documentation](#documentation)
-- [Project Structure](#project-structure)
-- [Contributing](#contributing)
-- [Author](#author)
+- It can take up to a minute to wake up if nobody has used it recently.
+- It is one shared screen, so if someone else is using it at the same time, you will see what they are doing.
+- The data resets whenever the server restarts.
 
----
+## The problem
 
-## 📖 About the Project
+In a lot of small teams, leave is still arranged over WhatsApp, email or a chat in the corridor. Requests get lost, nobody is sure how many days someone has left, and a manager has no single place to see what is waiting for a decision.
 
-The **Employee Leave Management System** is a desktop-based Java application built during the HexSoftwares internship. It provides two separate dashboards — one for employees and one for administrators — making it easy to manage leave requests, approvals, and leave balances from a clean graphical interface.
+## What it does
 
----
+The app gives each side of that process its own screen.
 
-## 🎬 Demo
+**Employees can**
+- see how many leave days they have left
+- submit a request with a start date, an end date and a reason
+- check whether each request is pending, approved or rejected
 
-<!-- 🔧 FILL IN: Add a screenshot of the Employee Dashboard and/or Admin Dashboard -->
-<!-- ![Employee Dashboard](./screenshots/employee-dashboard.png) -->
-<!-- ![Admin Dashboard](./screenshots/admin-dashboard.png) -->
+**Administrators can**
+- see every pending request, along with who made it and why
+- approve or reject a request with one click
 
-> 📌 *Demo screenshots will be added here.*
+Requests, statuses and balances are saved in a MySQL database, so nothing disappears when the app is closed.
 
----
+## Built with
 
-## ✅ Features
+- Java (JDK 8 or later)
+- Java Swing for the interface
+- MySQL for the database
+- JDBC, using `mysql-connector-j-9.0.0.jar`
 
-### 👤 Employee Features
-- View available leave balances
-- Submit leave requests (start date, end date, and reason)
-- Track the status of submitted requests: *Pending*, *Approved*, or *Rejected*
+## Running it on your own machine
 
-### 🔑 Admin Features
-- View all pending leave requests from all employees
-- Approve or reject requests — status updates automatically in the database
+You will need the JDK, MySQL Server, IntelliJ IDEA, and the MySQL Connector/J jar from the MySQL website.
 
-### 🗄️ Database-Driven
-- Leave balances tracked and updated in real time
-- All leave requests and statuses persisted in MySQL
+1. Clone the repository.
+   ```
+   git clone https://github.com/sellwane7/HexSoftwares_Leave_Management_System.git
+   ```
+2. Create the database. Open MySQL Workbench or the MySQL command line and run the script in the `Database` file. It creates a database called `EmployeeLeaveManagement` with three tables (`users`, `leave_requests` and `leave_balances`) and adds two test accounts.
+3. Open the project in IntelliJ and add the connector jar under File, Project Structure, Modules, Dependencies.
+4. Open `DatabaseConnection.java` and change the MySQL username and password to match your own setup.
+5. Run `Main.java`.
 
----
+### Test accounts
 
-## 🛠️ Technologies Used
+| Role | Username | Password |
+|---|---|---|
+| Admin | admin | admin123 |
+| Employee | employee1 | emp123 |
 
-| Technology | Details |
-|---|---|
-| Java (JDK 8+) | Core application language |
-| Java Swing | GUI for Employee and Admin Dashboards |
-| MySQL | Database for leave records and balances |
-| JDBC | `mysql-connector-j-9.0.0.jar` |
-| IntelliJ IDEA | IDE used for development |
+Choose the matching role on the login screen.
 
----
-
-## ⚙️ Prerequisites
-
-- [Java JDK 8+](https://www.oracle.com/java/technologies/downloads/)
-- [MySQL Server](https://dev.mysql.com/downloads/mysql/)
-- [IntelliJ IDEA](https://www.jetbrains.com/idea/download/)
-- `mysql-connector-j-9.0.0.jar`
-
----
-
-## 🚀 Getting Started
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/sellwane7/HexSoftwares_Leave_Management_System.git
-cd HexSoftwares_Leave_Management_System
-```
-
-### 2. Add MySQL Connector JAR
-
-In IntelliJ: **File → Project Structure → Modules → Dependencies → + → JARs** → Add `mysql-connector-j-9.0.0.jar`
-
-### 3. Set Up the Database
-
-See [Database Setup](#database-setup) below.
-
-### 4. Update Connection Details
-
-Open `DatabaseConnection.java` and update your credentials:
-
-```java
-private static final String URL = "jdbc:mysql://localhost:3306/leave_management";
-private static final String USER = "your_mysql_username";
-private static final String PASSWORD = "your_mysql_password";
-```
-
-### 5. Run the Application
-
-Open `Main.java` → Click **Run**.
-
----
-
-## 🗄️ Database Setup
-
-1. Open MySQL Workbench or the MySQL CLI
-2. Run the SQL script found in the `Database` file in this repository
-3. The script creates the required tables: employees, leave_requests, leave_balances
-
----
-
-## 📌 Usage
-
-**As an Employee:**
-1. Log in using your employee credentials
-2. View your leave balance on the Employee Dashboard
-3. Submit a new leave request by filling in the form
-4. Check the status of your requests at any time
-
-**As an Admin:**
-1. Log in using admin credentials
-2. View all pending requests on the Admin Dashboard
-3. Click **Approve** or **Reject** to action each request
-
----
-
-## 📄 Documentation
-
-<!-- 🔧 FILL IN: Add links to your system design, database schema, or user manual -->
-<!-- - [System Design](./docs/system-design.pdf) -->
-<!-- - [Database Schema](./docs/schema.png) -->
-
-> 📌 *Documentation will be added to the `/docs` folder.*
-
----
-
-## 📁 Project Structure
+## Project structure
 
 ```
-HexSoftwares_Leave_Management_System/
-│
-├── Main.java                   # Entry point
-├── DatabaseConnection.java     # MySQL connection handler
-├── AdminDashboard.java         # Admin UI and logic
-├── EmployeeDashboard.java      # Employee UI and logic
-├── LeaveRequestPage.java       # Leave request form
-├── Database                    # SQL setup script
-├── src/                        # Additional source files
-└── README.md
+Main.java                 starts the app
+src                       the login screen (LoginPage)
+EmployeeDashboard.java    balance, request history, request button
+LeaveRequestPage.java     the form for a new request
+AdminDashboard.java       pending requests, approve and reject
+DatabaseConnection.java   opens the MySQL connection
+Database                  SQL script for the tables and test accounts
+Dockerfile, start.sh      used to run the live demo
 ```
 
----
+## Things I would improve
 
-## 🤝 Contributing
+I built this during my HexSoftwares internship, and there are a few things I know are not production-ready yet:
 
-1. Fork the repository
-2. Create a branch: `git checkout -b feature/your-feature`
-3. Commit: `git commit -m "Add your feature"`
-4. Push: `git push origin feature/your-feature`
-5. Open a Pull Request
+- Passwords are stored as plain text. They should be hashed.
+- The database credentials are written directly in `DatabaseConnection.java`. They belong in environment variables or a config file that stays out of Git.
+- Leave balances are not yet deducted properly when a request is approved.
+- Dates are typed in as text, so a date picker and some validation would help.
+- Employees cannot be added from inside the app, only through the database.
 
----
+## Author
 
-## 👩‍💻 Author
-
-**Joyce Sellwane Mosia**
-- GitHub: [@sellwane7](https://github.com/sellwane7)
-<!-- 🔧 FILL IN: -->
-<!-- - LinkedIn: [Your LinkedIn](https://linkedin.com/in/yourprofile) -->
-
----
-
-*Developed as part of the HexSoftwares Internship Programme*
-```
-
----
----
+Joyce Sellwane Mosia
