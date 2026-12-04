@@ -24,7 +24,8 @@ RUN cd /app/repo \
  && javac -cp /app/mysql-connector-j-9.0.0.jar -d /app/classes /app/src/*.java
 
 COPY start.sh /app/start.sh
-RUN chmod +x /app/start.sh \
+RUN sed -i 's/\r$//' /app/start.sh \
+ && chmod +x /app/start.sh \
  && printf '<meta http-equiv="refresh" content="0;url=vnc.html?autoconnect=true&resize=scale">' > /usr/share/novnc/index.html
 
 EXPOSE 6080
